@@ -132,7 +132,7 @@ public:
         node->right = create_balanced_bst(arr, mid + 1, end);
         return node;
     }
-    
+
     TreeNode* merge_binary_trees(TreeNode* root1, TreeNode* root2) {
         vector<int> arr1;
         vector<int> arr2;
@@ -141,6 +141,17 @@ public:
         vector<int> merged_arr = merge_sorted_arrays(arr1, arr2);
         TreeNode* new_root = create_balanced_bst(merged_arr, 0, merged_arr.size() - 1);
         return new_root;
+    }
+    void swap_node(TreeNode* node1, TreeNode* node2) {
+        if (node1 == nullptr || node2 == nullptr) return;
+        int temp = node1->data;
+        node1->data = node2->data;
+        node2->data = temp;
+    }
+    
+    TreeNode* recover_bst(TreeNode* root)
+    {
+
     }
      
 };
